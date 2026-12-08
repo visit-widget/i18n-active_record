@@ -1,0 +1,17 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directories:
+      - "/"
+    schedule:
+      interval: "weekly"
+    # Proposed only once a release is 7 days old, so a poisoned action release
+    # has time to be caught first.
+    cooldown:
+      default-days: 7
+    # Majors match no group, so each arrives as a pull request of its own that
+    # can be merged, held back or declined apart from the routine updates.
+    groups:
+      actions:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
