@@ -9,6 +9,9 @@ updates:
     # has time to be caught first.
     cooldown:
       default-days: 7
+    # Majors match no group, so each arrives as a pull request of its own that
+    # can be merged, held back or declined apart from the routine updates.
     groups:
       actions:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
